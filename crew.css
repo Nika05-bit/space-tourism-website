@@ -1,0 +1,259 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  color: white;
+  background: url("assets/crew/background-crew-desktop.jpg") no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden; /* prevent sideways scroll when drawer is offscreen */
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+}
+
+.logo img {
+  width: 40px;
+}
+
+/* Navbar (desktop) */
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.navbar span {
+  font-weight: bold;
+  margin-right: 0.5rem;
+  opacity: 0.7;
+}
+
+.navbar .active {
+  border-bottom: 2px solid white;
+  padding-bottom: 4px;
+}
+
+/* Crew Section */
+.crew {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 4rem 8rem;
+  gap: 2rem;
+}
+
+.crew h5 {
+  font-size: 18px;
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  color: #d0d6f9;
+}
+
+.crew h5 span {
+  opacity: 0.3;
+  margin-right: 1rem;
+}
+
+.crew-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+}
+
+.crew-info {
+  max-width: 45%;
+}
+
+.crew-info h3 {
+  font-size: 24px;
+  text-transform: uppercase;
+  color: #aaa;
+  margin-bottom: 1rem;
+}
+
+.crew-info h1 {
+  font-size: 56px;
+  margin-bottom: 1rem;
+}
+
+.crew-info p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #d0d6f9;
+  margin-bottom: 2rem;
+}
+
+.dots {
+  display: flex;
+  gap: 1rem;
+}
+
+.dot {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #555;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.dot.active {
+  background: white;
+}
+
+/* Crew Image */
+.crew-image img {
+  max-width: 400px;
+  height: auto;
+}
+
+/* Menu toggle (icon in header) */
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+.menu-toggle img {
+  width: 30px;  /* bigger so the close looks right */
+  height: 30px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  body {
+    background: url("assets/crew/background-crew-tablet.jpg") no-repeat center center/cover;
+  }
+
+  .crew {
+    padding: 2rem;
+    text-align: center;
+  }
+
+  .crew-content {
+    flex-direction: column;
+  }
+
+  .crew-info {
+    max-width: 100%;
+  }
+}
+
+/* Mobile Drawer */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+    z-index: 2000;
+  }
+
+  /* Turn the navbar itself into the sliding drawer container */
+  .navbar {
+    position: fixed;
+    top: 0;
+    right: -100%;              /* hidden off-screen by default */
+    width: 70%;
+    max-width: 320px;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.95);
+    backdrop-filter: blur(8px);
+    display: flex;             /* so we can center the UL inside */
+    align-items: center;
+    justify-content: center;
+    transition: right 0.3s ease-in-out;
+    z-index: 2000;             /* above header */
+  }
+
+  .navbar.active {
+    right: 0;                  /* slide in */
+  }
+
+  /* Vertical list inside the drawer */
+  .navbar ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    background: transparent;   /* drawer already has background */
+    padding: 0;
+    border-radius: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    background: url("assets/crew/background-crew-mobile.jpg") no-repeat center center/cover;
+  }
+   .menu-toggle{
+    display: block;
+  }
+/* Keep the toggle button above the sliding drawer */
+@media (max-width: 768px) {
+  .menu-toggle {
+    position: fixed;
+    top: 1.25rem;
+    right: 1.25rem;
+    z-index: 6000; /* higher than the drawer */
+  }
+
+  /* Drawer should sit below the toggle */
+  .navbar {
+    z-index: 5000;
+  }
+}
+
+/* Optional: dim overlay for outside-click to close */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s ease;
+  z-index: 4500; /* below the drawer and toggle */
+}
+.overlay.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+  .crew h5 {
+    font-size: 14px;
+  }
+
+  .crew-info h1 {
+    font-size: 40px;
+  }
+
+  .crew-info p {
+    font-size: 14px;
+  }
+
+  .crew-image img {
+    max-width: 250px;
+  }
+}

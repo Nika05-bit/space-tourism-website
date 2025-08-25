@@ -1,0 +1,239 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Arial', sans-serif;
+  color: white;
+  background: url("assets/technology/background-technology-desktop.jpg") no-repeat center center/cover;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem;
+}
+
+.logo img {
+  width: 40px;
+}
+
+.navbar ul {
+  list-style: none;
+  display: flex;
+  gap: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 1rem 2rem;
+  border-radius: 8px;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+  font-size: 14px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.navbar span {
+  font-weight: bold;
+  margin-right: 0.5rem;
+  opacity: 0.7;
+}
+
+.navbar .active {
+  border-bottom: 2px solid white;
+  padding-bottom: 4px;
+}
+
+/* Main Section */
+.technology {
+  flex: 1;
+  padding: 3rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.page-title {
+  font-size: 18px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #d0d6f9;
+}
+
+.page-title span {
+  opacity: 0.5;
+  margin-right: 1rem;
+}
+
+.tech-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+/* Circle Buttons */
+.tech-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.tech-btn {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 1px solid white;
+  background: transparent;
+  color: white;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tech-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.tech-btn.active {
+  background: white;
+  color: black;
+  border: 1px solid white;
+}
+
+/* Info */
+.tech-info {
+  max-width: 500px;
+}
+
+.tech-info h6 {
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #d0d6f9;
+  margin-bottom: 1rem;
+}
+
+.tech-info h1 {
+  font-size: 50px;
+  margin-bottom: 1rem;
+}
+
+.tech-info p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #d0d6f9;
+}
+
+/* Image */
+.tech-image img {
+  max-width: 400px;
+  border-radius: 8px;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+  body {
+    background: url("assets/technology/background-technology-tablet.jpg") no-repeat center center/cover;
+  }
+
+  .tech-container {
+    flex-direction: column-reverse;
+    text-align: center;
+  }
+
+  .tech-controls {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .tech-image img {
+    max-width: 100%;
+  }
+  
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  /* body {
+    background: url("assets/technology/background-technology-mobile.jpg") no-repeat center center/cover;
+  } */
+
+  .technology {
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  .tech-info h1 {
+    font-size: 32px;
+  }
+
+  .tech-btn {
+    width: 45px;
+    height: 45px;
+    font-size: 16px;
+  }
+
+  /* Force active state to stay visible on mobile */
+  .tech-btn.active {
+    background: white !important;
+    color: black !important;
+    border: 1px solid white !important;
+  }
+}
+
+/* Mobile Menu Toggle */
+.menu-toggle {
+  display: none;
+  cursor: pointer;
+  z-index: 2000;
+}
+
+.menu-toggle img {
+  width: 30px;
+  height: 30px;
+}
+
+@media (max-width: 600px) {
+  .menu-toggle {
+    display: block;
+    z-index: 2000;
+  }
+
+  .navbar {
+    position: fixed;
+    top: 0;
+    right: -100%;
+    height: 100vh;
+    width: 70%;
+    background: rgba(11, 13, 23, 0.95);
+    backdrop-filter: blur(10px);
+    transition: right 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .navbar ul {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .navbar.active {
+    right: 0;
+  }
+}
